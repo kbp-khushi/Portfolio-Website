@@ -455,6 +455,12 @@ img[data-slug]:not([src]){opacity:0}
 .flipbook-inner{position:relative;max-width:1200px;width:calc(100% - 150px);max-height:95vh;display:flex;flex-direction:column;align-items:center;transform:scale(0.98);transition:transform .5s ease}
 .flipbook-popup.open .flipbook-inner{transform:scale(1)}
 .flipbook-img{max-width:100%;max-height:78vh;object-fit:contain;display:block;transition:opacity .2s ease}
+/* pairs mode: two boards side by side (Reverie: Savannah 1 + 2, Atlanta 3 + 4) */
+.flipbook-stage{display:flex;justify-content:center;align-items:center;gap:20px;width:100%;transition:opacity .2s ease}
+.flipbook-img-2{display:none}
+.flipbook-stage.pairs .flipbook-img{max-width:calc(50% - 10px)}
+.flip-thumb.pair{display:flex;gap:3px}
+@media(max-width:768px){.flipbook-stage{gap:8px}.flipbook-stage.pairs .flipbook-img{max-width:calc(50% - 4px)}.flipbook-inner:has(.flipbook-stage.pairs){padding-top:56px}.flipbook-inner:has(.flipbook-stage.pairs) .flipbook-nav{top:auto;bottom:50px;transform:none}}
 .flipbook-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;background:transparent;color:rgba(255,255,255,0.8);font-size:20px;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;border-radius:50%}
 .flipbook-nav:hover{color:#fff;background:rgba(255,255,255,0.12)}
 .flipbook-prev{left:-60px}
@@ -1334,7 +1340,7 @@ function weNav(id){var el=document.getElementById(id);if(!el)return;var page=el.
 
 
 
-  <div id="boards-reverie" style="display:none">
+  <div id="boards-reverie" data-pairs="1" style="display:none">
     <img width="1600" height="2400" loading="lazy" src="images/240-reverie-board-1.jpg" alt="Reverie, board 1 of 4">
     <img width="1600" height="2400" loading="lazy" src="images/241-reverie-board-2.jpg" alt="Reverie, board 2 of 4">
     <img width="1600" height="2400" loading="lazy" src="images/242-reverie-board-3.jpg" alt="Reverie, board 3 of 4">
@@ -2173,11 +2179,15 @@ var flipbookProjectId='';
 function openFlipbook(projectId,startIndex){
   var container=document.getElementById('boards-'+projectId);
   var imgs=container.querySelectorAll('img');
-  flipbookImages=Array.from(imgs).map(function(i){return i.src;});
+  var srcs=Array.from(imgs).map(function(i){return i.src;});
+  var pairs=!!container.dataset.pairs;
+  if(pairs){flipbookImages=[];for(var k=0;k<srcs.length;k+=2)flipbookImages.push(srcs.slice(k,k+2));}
+  else flipbookImages=srcs;
   flipbookIndex=startIndex||0;
   flipbookProjectId=projectId;
   var popup=document.getElementById('flipbook-popup');
-  document.getElementById('flipbook-img').src=flipbookImages[flipbookIndex];
+  document.querySelector('.flipbook-stage').classList.toggle('pairs',pairs);
+  showFlipEntry(flipbookIndex);
   updateFlipCounter();
   populateFlipThumbs();
   popup.classList.add('open');
@@ -2185,10 +2195,17 @@ function openFlipbook(projectId,startIndex){
 function closeFlipbook(){
   document.getElementById('flipbook-popup').classList.remove('open');
 }
+// one entry is a board src, or (pairs mode) an array of two board srcs shown side by side
+function flipEntry(i){var e=flipbookImages[i];return Array.isArray(e)?e:[e];}
+function showFlipEntry(i){
+  var e=flipEntry(i),a=document.getElementById('flipbook-img'),b=document.getElementById('flipbook-img-2');
+  a.src=e[0];
+  if(e[1]){b.src=e[1];b.style.display='block';}else{b.removeAttribute('src');b.style.display='none';}
+}
 function flipTo(newIndex){
-  var img=document.getElementById('flipbook-img');
-  img.style.opacity='0';
-  setTimeout(function(){img.src=flipbookImages[newIndex];img.style.opacity='1';updateFlipCounter();updateThumbActive();},180);
+  var stage=document.querySelector('.flipbook-stage');
+  stage.style.opacity='0';
+  setTimeout(function(){showFlipEntry(newIndex);stage.style.opacity='1';updateFlipCounter();updateThumbActive();},180);
 }
 function flipPrev(){
   if(flipbookIndex>0){flipbookIndex--;flipTo(flipbookIndex);}
@@ -2211,14 +2228,17 @@ function populateFlipThumbs(){
   var strip=document.getElementById('flip-thumbs');
   var scroll=document.getElementById('flip-thumbs-scroll');
   strip.innerHTML='';
-  flipbookImages.forEach(function(src,i){
+  flipbookImages.forEach(function(entry,i){
     var thumb=document.createElement('div');
-    thumb.className='flip-thumb'+(i===flipbookIndex?' active':'');
+    var e=flipEntry(i);
+    thumb.className='flip-thumb'+(e.length>1?' pair':'')+(i===flipbookIndex?' active':'');
     thumb.onclick=function(){flipbookIndex=i;flipTo(i);};
-    var img=document.createElement('img');
-    img.src=src;
-    img.alt='Page '+(i+1);
-    thumb.appendChild(img);
+    e.forEach(function(src){
+      var img=document.createElement('img');
+      img.src=src;
+      img.alt='Page '+(i+1);
+      thumb.appendChild(img);
+    });
     strip.appendChild(thumb);
   });
   scroll.scrollLeft=0;
@@ -2907,7 +2927,7 @@ else populateStackImages();
 <div class="flipbook-inner">
 <button class="flipbook-close" onclick="closeFlipbook()">&times;</button>
 <button class="flipbook-nav flipbook-prev" onclick="flipPrev()">&larr;</button>
-<img id="flipbook-img" class="flipbook-img" src="" alt="">
+<div class="flipbook-stage"><img id="flipbook-img" class="flipbook-img" src="" alt=""><img id="flipbook-img-2" class="flipbook-img flipbook-img-2" alt=""></div>
 <button class="flipbook-nav flipbook-next" onclick="flipNext()">&rarr;</button>
 <div id="flipbook-counter" class="flipbook-counter"></div>
 <div class="flip-thumbs-scroll" id="flip-thumbs-scroll">

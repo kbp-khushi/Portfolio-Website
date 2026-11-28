@@ -594,6 +594,9 @@ img[data-slug]:not([src]){opacity:0}
 /* site legends inside the drawing: Back40 top left, Atlanta bottom left, on a small white panel */
 .rv-site>.rv-legend{grid-row:1;grid-column:1;justify-self:start;align-self:start;z-index:1;margin:20px;padding:14px 18px 12px;background:#fff}
 .rv-site-l>.rv-legend{grid-column:2;align-self:end}
+/* smaller screens: legends and scales stay off the numbered discs */
+@media(min-width:901px) and (max-width:1260px){.rv-site{row-gap:0}.rv-site>.rv-legend{grid-row:2;align-self:start;justify-self:stretch;z-index:auto;margin:22px 0 0;padding:0;background:none}.rv-site>.rv-legend ol{columns:3 180px;column-gap:32px}}
+@media(max-width:600px){.rv-scale{top:calc(100% + 14px);bottom:auto;right:0}.rv-pins:has(.rv-scale){margin-bottom:58px}}
 .rv-site-l>.rv-mass{grid-row:1;grid-column:1}.rv-site-l>.rv-pins{grid-row:1;grid-column:2}
 @media(max-width:900px){.rv-axo>.rv-legend{position:static;margin-top:18px;padding:0;background:none}.rv-side{display:contents}.rv-side>.rv-mass{order:1}.rv-site>.rv-pins,.rv-site-l>.rv-mass,.rv-site-l>.rv-pins,.rv-site-l>.rv-legend{grid-row:auto;grid-column:auto}.rv-site>.rv-legend{grid-row:auto;grid-column:auto;margin:-10px 0 0;padding:0;background:none}.rv-legend ol{columns:2 140px;column-gap:20px}}
 /* the step column takes the axo's height exactly (contain:size keeps it from growing the row),
@@ -869,7 +872,7 @@ function weNav(id){var el=document.getElementById(id);if(!el)return;var page=el.
       </div>
     </div>
     <div class="project-card" onclick="openProject('the-pause')">
-      <img class="card-img" loading="lazy" data-slug="the-pause" alt="Caesura">
+      <img width="1672" height="941" src="images/002-image.jpg" class="card-img" loading="lazy" data-slug="the-pause" alt="Caesura">
       <div class="card-body">
         <div class="card-title-row"><div class="card-title">Caesura</div><div class="card-year">2026</div></div>
         <div class="card-sub">Aiken State Park Visitor&rsquo;s Center</div>
@@ -878,16 +881,16 @@ function weNav(id){var el=document.getElementById(id);if(!el)return;var page=el.
     </div>
     <div class="model-stack">
       <div class="model-card" onclick="openProject('massing-model')">
-        <img class="model-img" data-slug="massing-model" loading="lazy" alt="Massing model for Caesura">
+        <img width="1167" height="1575" src="images/104-image-trimmed.jpg" class="model-img" data-slug="massing-model" loading="lazy" alt="Massing model for Caesura">
         <div class="model-body"><span class="model-title">Massing Model</span><span class="model-sub">Caesura &middot; site &amp; form study</span></div>
       </div>
       <div class="model-card" onclick="openProject('section-model')">
-        <img class="model-img" data-slug="section-model" loading="lazy" alt="Section model for Caesura">
+        <img width="835" height="1541" src="images/117-image-trimmed.jpg" class="model-img" data-slug="section-model" loading="lazy" alt="Section model for Caesura">
         <div class="model-body"><span class="model-title">Section Model</span><span class="model-sub">Caesura &middot; structure &amp; envelope</span></div>
       </div>
     </div>
     <div class="project-card" onclick="openProject('woven-edge')">
-      <img class="card-img" loading="lazy" data-slug="woven-edge" alt="The Woven Edge" style="object-position:center center">
+      <img width="800" height="425" src="images/003-image.jpg" class="card-img" loading="lazy" data-slug="woven-edge" alt="The Woven Edge" style="object-position:center center">
       <div class="card-body">
         <div class="card-title-row"><div class="card-title">The Woven Edge</div><div class="card-year">2025</div></div>
         <div class="card-sub">Reimagining Mary Ross Park &amp; River&rsquo;s Edge</div>

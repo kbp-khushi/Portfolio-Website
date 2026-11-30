@@ -946,10 +946,6 @@ function weNav(id){var el=document.getElementById(id);if(!el)return;var page=el.
       <div class="additional-title">Camber</div>
       <div class="additional-sub">One week charette for a bridge that is also a house</div>
     </div>
-    <div class="additional-item" onclick="openProject('sketchbook')">
-      <div class="additional-title">Sketchbook</div>
-      <div class="additional-sub">Hand sketches, from first ideas to details</div>
-    </div>
     
     
     <div class="additional-item" onclick="openProject('virtuous-book')">
@@ -2790,25 +2786,6 @@ else populateStackImages();
   <div class="project-nav" style="display:flex;justify-content:space-between;padding:40px 60px 0">
     <span></span>
     <a onclick="closeProject();setTimeout(function(){openProject('fluke');},100)" class="pnav-link"><span class="pnav-eyebrow">Same studio</span><span class="pnav-name">Fluke</span></a>
-  </div>
-</div>
-
-<div class="project-page" id="page-sketchbook">
-  <button class="pp-back" onclick="exitProject()">&#10229;Back</button>
-  <button class="pp-close" onclick="exitProject()" style="position:fixed;top:24px;right:24px;z-index:210;width:36px;height:36px;border:1px solid var(--line);background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);color:var(--text-light);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s">&times;</button>
-  <div class="pp-header">
-    <div class="pp-label">Hand Sketches</div>
-    <h2 class="pp-title">Sketchbook</h2>
-  </div>
-  <div style="padding:0 60px">
-    <div class="pp-reveal" style="margin:0 auto 44px;max-width:1100px"><img width="2003" height="1368" loading="lazy" src="images/260-sketchbook-1.jpg" alt="Sketchbook spread, plan and section iterations in red beside an elevation and airflow studies" style="width:100%;display:block"></div>
-    <div class="pp-reveal" style="margin:0 auto 44px;max-width:1100px"><img width="2164" height="1460" loading="lazy" src="images/261-sketchbook-2.jpg" alt="Sketchbook spread, bridge with water and weave ground and form studies" style="width:100%;display:block"></div>
-    <div class="pp-reveal" style="margin:0 auto 44px;max-width:1100px"><img width="2164" height="1424" loading="lazy" src="images/262-sketchbook-3.jpg" alt="Sketchbook spread, plan and massing iterations" style="width:100%;display:block"></div>
-    <div class="pp-reveal" style="margin:0 auto 44px;max-width:1100px"><img width="2137" height="1135" loading="lazy" src="images/263-sketchbook-4.jpg" alt="Sketchbook pages, detail sketches from Lacoste: a stone wall section, an outdoor lamp and the Serpentine Pavilion" style="width:100%;display:block"></div>
-  </div>
-  <div class="project-nav" style="display:flex;justify-content:space-between;padding:40px 60px 0">
-    <span></span>
-    <a onclick="closeProject();setTimeout(function(){openProject('camber');},100)" class="pnav-link"><span class="pnav-eyebrow">Additional work</span><span class="pnav-name">Camber</span></a>
   </div>
 </div>
 

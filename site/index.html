@@ -560,7 +560,6 @@ img[data-slug]:not([src]){opacity:0}
 .rv-room{font-family:var(--title);font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);max-width:1100px;margin:0 auto 18px}
 .rv-figure{position:relative;max-width:1100px;margin:0 auto}
 .rv-figure img{width:100%;display:block}
-#page-jasper-boardroom .rv-room,#page-jasper-boardroom .rv-figure{max-width:860px}
 .rv-quote{padding:96px 60px 40px;text-align:center}
 .rv-quote p{font-family:var(--title);font-weight:300;font-size:clamp(26px,3.2vw,44px);line-height:1.3;letter-spacing:-0.3px;color:var(--text);max-width:900px;margin:0 auto}
 .rv-quote span{display:block;margin-top:22px;font-family:var(--title);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--text-light)}
@@ -634,7 +633,6 @@ img[data-slug]:not([src]){opacity:0}
 @media(max-width:900px){.rv-axo-text{grid-template-columns:1fr;gap:28px}.rv-parti{max-width:440px}}
 @media(max-width:900px){.rv-site,.rv-site-l{grid-template-columns:1fr;gap:28px}.rv-site-l .rv-mass{order:0}.rv-mass{contain:none;display:grid;grid-template-columns:1fr 1fr;gap:20px}.rv-mass figure{display:block}.rv-mass img{height:auto}}
 @media(max-width:768px){.rv-quote{padding:64px 24px 24px}.rv-site{padding:24px}}
-#page-jasper-boardroom .edit-full{padding-top:32px!important;padding-bottom:32px!important}
 .rv-num{position:absolute;font-family:var(--title);font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--text);margin-top:6px;background:var(--bg);padding:1px 4px;line-height:1.2}
 .rv-key{max-width:1100px;margin:20px auto 0;display:flex;justify-content:flex-end}
 .rv-key-inner{font-size:12px;line-height:1.9;color:var(--text-light)}
@@ -968,10 +966,6 @@ function weNav(id){var el=document.getElementById(id);if(!el)return;var page=el.
     <div class="additional-item" onclick="openProject('professional-work')">
       <div class="additional-title">Custom Revit Families</div>
       <div class="additional-sub">Parametric Revit families for hospitality guestrooms and public spaces</div>
-    </div>
-    <div class="additional-item" onclick="openProject('jasper-boardroom')">
-      <div class="additional-title">Jasper Boardroom</div>
-      <div class="additional-sub">Colored plan and wall elevations for a boardroom refresh at the Savannah Convention Center</div>
     </div>
   </div>
   </div>
@@ -2865,49 +2859,6 @@ else populateStackImages();
         <div><span class="rv-key-num">01</span>Wine Storage Wall</div>
       </div>
     </div>
-  </div>
-  <footer class="footer" style="position:relative">
-    <div class="footer-backtotop-wrap">
-      <a href="#" class="footer-backtotop" onclick="this.closest('.project-page').scrollTo({top:0,behavior:'smooth'});return false;">back to top</a>
-    </div>
-    <div class="footer-divider"></div>
-    <div class="footer-contact-row">
-      <a href="mailto:kbp.khushi@gmail.com">kbp.khushi@gmail.com</a>
-      <a href="https://www.linkedin.com/in/kbp-khushi" target="_blank" rel="noopener">linkedin.com/in/kbp-khushi</a>
-      <span>Savannah, GA / Atlanta, GA</span>
-    </div>
-    <div class="footer-copyright">&copy; 2026 Khushi Patel. All Rights Reserved.</div>
-  </footer>
-</div>
-
-<div class="project-page" id="page-jasper-boardroom">
-  <button class="pp-back" onclick="exitProject()">&#10229;Back</button>
-  <div class="pp-header">
-    <h2 class="pp-title">Jasper Boardroom</h2>
-    <div class="pp-subtitle">Freelance drawings &mdash; Staging By Design</div>
-  </div>
-  <div class="pp-description" style="max-width:720px;padding:0 60px 40px">
-    <p>Staging By Design brought me in to draw their refresh of the Jasper Boardroom at the Savannah Convention Center. I modeled the room in Revit from the designer&rsquo;s concept boards and photos of the existing space, then drew a colored floor plan and an elevation of each wall so the convention center&rsquo;s leadership and board could see exactly what each wall would become. The set came together overnight, through a few rounds of changes as the design was settled.</p>
-  </div>
-  <div class="edit-full" style="padding-top:64px!important;padding-bottom:64px!important">
-    <div class="rv-room" style="max-width:760px">Floor Plan</div>
-    <div class="rv-figure" style="max-width:760px"><img width="3000" height="1480" loading="lazy" src="images/244-jasper-plan-labeled.jpg" alt="Labeled colored floor plan of the Jasper Boardroom with the conference table, bench wall and TV wall"></div>
-  </div>
-  <div class="edit-full" style="padding-top:64px!important;padding-bottom:64px!important">
-    <div class="rv-room" style="max-width:760px">TV and AV Wall</div>
-    <div class="rv-figure" style="max-width:760px"><img width="3000" height="887" loading="lazy" src="images/245-jasper-tv-wall-labeled.jpg" alt="Labeled colored elevation of the TV and AV wall with the Naval blue niche and quartz counter"></div>
-  </div>
-  <div class="edit-full" style="padding-top:64px!important;padding-bottom:64px!important">
-    <div class="rv-room" style="max-width:760px">Window Wall</div>
-    <div class="rv-figure" style="max-width:760px"><img width="3000" height="674" loading="lazy" src="images/246-jasper-window-wall-labeled.jpg" alt="Labeled colored elevation of the window wall with existing artwork above stackable guest seating"></div>
-  </div>
-  <div class="edit-full" style="padding-top:64px!important;padding-bottom:64px!important">
-    <div class="rv-room" style="max-width:760px">Lettering Wall</div>
-    <div class="rv-figure" style="max-width:760px"><img width="3000" height="846" loading="lazy" src="images/247-jasper-lettering-wall-labeled.jpg" alt="Labeled colored elevation of the back counter with gold Savannah Convention Center lettering"></div>
-  </div>
-  <div class="edit-full" style="padding-top:64px!important;padding-bottom:64px!important">
-    <div class="rv-room" style="max-width:760px">Bench Wall</div>
-    <div class="rv-figure" style="max-width:760px"><img width="3000" height="835" loading="lazy" src="images/248-jasper-bench-wall-labeled.jpg" alt="Labeled colored elevation of the bench wall with natural oak acoustic slats and a built in bench"></div>
   </div>
   <footer class="footer" style="position:relative">
     <div class="footer-backtotop-wrap">

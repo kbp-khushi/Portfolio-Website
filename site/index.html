@@ -944,6 +944,10 @@ function weNav(id){var el=document.getElementById(id);if(!el)return;var page=el.
       <div class="additional-title">Camber</div>
       <div class="additional-sub">One week charette for a bridge that is also a house</div>
     </div>
+    <div class="additional-item" onclick="openProject('weight-of-words')">
+      <div class="additional-title">The Weight of Words</div>
+      <div class="additional-sub">4 Taylor Swift songs as accordion booklets in CD cases</div>
+    </div>
     
     
     <div class="additional-item" onclick="openProject('virtuous-book')">
@@ -2781,6 +2785,52 @@ else populateStackImages();
   <div class="project-nav" style="display:flex;justify-content:space-between;padding:40px 60px 0">
     <span></span>
     <a onclick="closeProject();setTimeout(function(){openProject('fluke');},100)" class="pnav-link"><span class="pnav-eyebrow">Same studio</span><span class="pnav-name">Fluke</span></a>
+  </div>
+</div>
+
+<div class="project-page" id="page-weight-of-words">
+  <button class="pp-back" onclick="exitProject()">&#10229;Back</button>
+  <button class="pp-close" onclick="exitProject()" style="position:fixed;top:24px;right:24px;z-index:210;width:36px;height:36px;border:1px solid var(--line);background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);color:var(--text-light);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s">&times;</button>
+  <div class="pp-header">
+    <div class="pp-label">Graphic Design</div>
+    <h2 class="pp-title">The Weight of Words</h2>
+    <div class="pp-subtitle">A Typographic Collection</div>
+    <div class="pp-course">International Design Awards 2026 Winner, Graphic Design</div>
+  </div>
+  <div class="pp-description" style="max-width:720px;padding:0 60px 40px">
+    <p>4 Taylor Swift songs taken off the record and onto the page, treated as literature that asks to be read and not only heard. <em>august</em>, <em>Tolerate It</em>, <em>The Smallest Man Who Ever Lived</em> and <em>Seven</em> hold 4 kinds of loss, drawn from <em>folklore</em>, <em>evermore</em> and <em>The Tortured Poets Department</em>. Each unfolds as an accordion booklet inside a CD case, so reading one asks the same handling a record once did.</p>
+    <p>Type carries the feeling. Lines stack and repeat until they wear thin, letterforms erode through photocopy and ink, and scale swings between a whisper and a shout, all in black and white.</p>
+  </div>
+  <div style="padding:0 60px">
+    <div style="margin:0 auto 64px;max-width:1400px">
+      <img width="2400" height="600" loading="lazy" src="images/260-weight-of-words-cover.jpg" alt="The Weight of Words, title page, CD case and opening line" style="width:100%;display:block">
+      <img width="2400" height="600" loading="lazy" src="images/261-weight-of-words-intro.jpg" alt="The Weight of Words, introduction spread" style="width:100%;display:block">
+      <div class="dg-label-b">The Collection</div>
+    </div>
+    <div style="margin:0 auto 64px;max-width:1400px">
+      <img width="2400" height="600" loading="lazy" src="images/262-weight-of-words-august-cover.jpg" alt="august, cover strip with CD case" style="width:100%;display:block">
+      <img width="2400" height="751" loading="lazy" src="images/263-weight-of-words-august-booklet.jpg" alt="august, accordion booklet" style="width:100%;display:block">
+      <div class="dg-label-b">august &middot; folklore, 2020</div>
+    </div>
+    <div style="margin:0 auto 64px;max-width:1400px">
+      <img width="2400" height="600" loading="lazy" src="images/264-weight-of-words-tolerate-it-cover.jpg" alt="Tolerate It, cover strip with CD case" style="width:100%;display:block">
+      <img width="2400" height="600" loading="lazy" src="images/265-weight-of-words-tolerate-it-booklet.jpg" alt="Tolerate It, accordion booklet" style="width:100%;display:block">
+      <div class="dg-label-b">Tolerate It &middot; evermore, 2020</div>
+    </div>
+    <div style="margin:0 auto 64px;max-width:1400px">
+      <img width="2400" height="600" loading="lazy" src="images/266-weight-of-words-smallest-man-cover.jpg" alt="The Smallest Man Who Ever Lived, cover strip with CD case" style="width:100%;display:block">
+      <img width="2400" height="600" loading="lazy" src="images/267-weight-of-words-smallest-man-booklet.jpg" alt="The Smallest Man Who Ever Lived, accordion booklet" style="width:100%;display:block">
+      <div class="dg-label-b">The Smallest Man Who Ever Lived &middot; The Tortured Poets Department, 2024</div>
+    </div>
+    <div style="margin:0 auto 64px;max-width:1400px">
+      <img width="2400" height="600" loading="lazy" src="images/268-weight-of-words-seven-cover.jpg" alt="Seven, cover strip with CD case" style="width:100%;display:block">
+      <img width="2400" height="600" loading="lazy" src="images/269-weight-of-words-seven-booklet.jpg" alt="Seven, accordion booklet" style="width:100%;display:block">
+      <div class="dg-label-b">Seven &middot; folklore, 2020</div>
+    </div>
+  </div>
+  <div class="project-nav" style="display:flex;justify-content:space-between;padding:40px 60px 0">
+    <a onclick="closeProject();setTimeout(function(){openProject('camber');},100)" class="pnav-link pnav-prev"><span class="pnav-eyebrow">Previous Project</span><span class="pnav-name">Camber</span></a>
+    <a onclick="closeProject();setTimeout(function(){openProject('virtuous-book');},100)" class="pnav-link"><span class="pnav-eyebrow">Next Project</span><span class="pnav-name">Virtuous Book</span></a>
   </div>
 </div>
 

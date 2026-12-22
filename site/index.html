@@ -153,6 +153,7 @@ img[data-slug]:not([src]){opacity:0}
 .rec-wrap{position:relative;display:block}
 .rec-badge{position:absolute;top:14px;left:14px;z-index:2;background:rgba(255,255,255,.92);color:#000;font-family:var(--title);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 11px;border:1px solid #000;pointer-events:none;display:inline-flex;align-items:center;gap:7px;line-height:1}
 .rec-badge svg{width:11px;height:11px;fill:#000;flex-shrink:0}
+.rec-star{width:13px;height:13px;fill:#000;margin-left:9px;vertical-align:1px;flex-shrink:0}
 .rec-inline{font-family:var(--title);font-size:9.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;border:1px solid #000;padding:3px 7px;margin-left:10px;vertical-align:2px;white-space:nowrap}
 .wip-badge{position:absolute;top:14px;left:14px;z-index:2;background:rgba(255,255,255,.92);color:#000;font-family:var(--title);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:7px 12px;pointer-events:none}
 .card-body{padding:18px 0 0}
@@ -917,13 +918,6 @@ function weNav(id){var el=document.getElementById(id);if(!el)return;var page=el.
         
       </div>
     </div>
-    <div class="project-card" onclick="openProject('weight-of-words')"><span class="rec-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>Award Winner</span>
-      <img width="1240" height="812" src="images/271-weight-of-words-card-white.jpg" class="card-img" loading="lazy" data-slug="weight-of-words" alt="The Weight of Words">
-      <div class="card-body">
-        <div class="card-title-row"><div class="card-title">The Weight of Words</div><div class="card-year">2026</div></div>
-        <div class="card-sub">4 Taylor Swift songs as accordion booklets in CD cases</div>
-      </div>
-    </div>
   </div>
   <div class="group-label" style="margin-top:48px">undergraduate work</div>
   <div class="project-grid">
@@ -966,6 +960,10 @@ function weNav(id){var el=document.getElementById(id);if(!el)return;var page=el.
     <div class="additional-item" onclick="openProject('camber')">
       <div class="additional-title">Camber</div>
       <div class="additional-sub">One week charette for a bridge that is also a house</div>
+    </div>
+    <div class="additional-item" onclick="openProject('weight-of-words')">
+      <div class="additional-title">The Weight of Words<svg class="rec-star" viewBox="0 0 24 24" role="img" aria-label="Award winner"><title>International Design Awards 2026 Winner</title><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg></div>
+      <div class="additional-sub">4 Taylor Swift songs as accordion booklets in CD cases</div>
     </div>
     
     

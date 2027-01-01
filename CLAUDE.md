@@ -114,6 +114,9 @@ This is Khushi Patel's architecture portfolio website. Single page HTML file (an
 - AXP: 1,336.25/3,740 (35.7%), broken into six rings on the About page. The ARE line was dropped — publishing a zero volunteers a weakness for no benefit.
 - Email: kbp.khushi@gmail.com | Phone: (706) 308-5889 (on the resume only, not the site) | Location: Savannah, GA
 
+## Link preview
+- **Texted or shared links show the Monet (2027-01-01, her ask "whenever I text the imkhushi.com link, can you make that cover image the Monet art").** `site/og-image-monet.jpg` is the landing hero `images/001-image.jpg` cropped to 1200x630, set as `og:image` and `twitter:image` with width, height and an alt that credits the Monet. It replaced `og-image-pavilion.jpg` (file kept). iMessage and other apps cache a preview per link, so a chat that already showed the old card may keep it.
+
 ## Known gaps / open items
 - **The hero is resolved (2026-09-08).** It is the Monet with the type inside it: eyebrow "M.Arch candidate · Savannah / Atlanta", her name as the headline, and her own sentence from About as the position line, over a scrim weighted to the bottom left. "welcome to my" and "Since 2026" are gone. She chose this from six rendered options; the runner up was keeping the Monet as a small captioned band. Do not reintroduce a generic headline. The canvas is `calc(100svh - 112px)` on both desktop and mobile: a full screen less about an inch, so the first view ends on a white band instead of running to the edge. `svh` is what keeps it from overflowing on a phone once browser chrome shows. `.work-teaser` carries a large top padding (150px desktop, 130px mobile) so Selected Work sits below that band rather than peeking into it.
 - The About portrait is resolved: her own photograph at the Forsyth Park fountain.
